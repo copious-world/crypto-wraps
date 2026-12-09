@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="utf-8">
+    <title>base_string.js - Documentation</title>
+    
+    
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc.css">
+    <script src="scripts/nav.js" defer></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav >
+    
+    <input type="text" id="nav-search" placeholder="Search" />
+    
+    
+    <h2><a href="index.html">Overview</a></h2><h2><a href="https://github.com/copious-world/crypto-wraps" target="_blank" class="menu-item" id="repository" >Github repo</a></h2><h2><a href="https://www.npmjs.com/package/crypto-wraps" target="_blank" class="menu-item" id="package" >Npm package</a></h2><h3>Global</h3><ul><li><a href="global.html#ArrayOfBytes_toByteArray">ArrayOfBytes_toByteArray</a></li><li><a href="global.html#buffer_from_b64_csv">buffer_from_b64_csv</a></li><li><a href="global.html#buffer_from_cvs_array">buffer_from_cvs_array</a></li><li><a href="global.html#hex_fromArrayOfBytes">hex_fromArrayOfBytes</a></li><li><a href="global.html#hex_fromByteArray">hex_fromByteArray</a></li><li><a href="global.html#hex_fromTypedArray">hex_fromTypedArray</a></li><li><a href="global.html#hex_toArrayOfBytes">hex_toArrayOfBytes</a></li><li><a href="global.html#hex_toByteArray">hex_toByteArray</a></li><li><a href="global.html#string_from_buffer">string_from_buffer</a></li></ul>
+    
+</nav>
+
+<div id="main">
+    
+    <h1 class="page-title">base_string.js</h1>
+    
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>//>--
+
+// 
+/**
+ * @param {Array.&lt;number>}  arrayOfBytes - A string param.
+ * @returns {string} - hex string
+ */
+export function hex_fromArrayOfBytes(arrayOfBytes) {
+    const hexstr = arrayOfBytes.map(b => b.toString(16).padStart(2, '0')).join('');
+    return(hexstr)
+}
+//--&lt;
+
+//>--
+/**
+ * @param {Uint8Array}  byteArray - A string param.
+ * @returns {string} - hex string
+ */
+export function hex_fromTypedArray(byteArray){
+    let arrayOfBytes = Array.from(byteArray)
+    return(hex_fromArrayOfBytes(arrayOfBytes))
+}
+//--&lt;
+
+
+//>--
+/**
+ * @param {number []}  byteArray - A string param.
+ * @returns {string} - hex string
+ */
+export function hex_fromByteArray(byteArray){
+    return hex_fromTypedArray(ArrayOfBytes_toByteArray(byteArray))
+}
+//--&lt;
+
+
+//>--
+/**
+ * @param {string}  hexString - A string param.
+ * @returns {number []} - hex string
+ */
+export function hex_toArrayOfBytes(hexString) {
+    let result = [];
+    for ( let i = 0; i &lt; hexString.length; i += 2 ) {
+      result.push(parseInt(hexString.substring(i, 2), 16));
+    }
+    return result;
+}
+//--&lt;
+
+//>--
+/**
+ * @param {number []}  arrayOfBytes - A string param.
+ * @returns {Uint8Array} - hex string
+ */
+export function ArrayOfBytes_toByteArray(arrayOfBytes) {
+    let byteArray = new Uint8Array(arrayOfBytes)
+    return(byteArray)
+}
+//--&lt;
+
+//>--
+/**
+ * @param {string}  hexstr - A string param.
+ * @returns {Uint8Array} - hex string
+ */
+export function hex_toByteArray(hexstr) {
+    let aob = hex_toArrayOfBytes(hexstr)
+    return ArrayOfBytes_toByteArray(aob)
+}
+//--&lt;
+
+//>--
+
+export function bufferToArrayBufferCycle(buffer) {
+  var ab = new ArrayBuffer(buffer.length);
+  var view = new Uint8Array(ab);
+  for (var i = 0; i &lt; buffer.length; ++i) {
+      view[i] = buffer[i];
+  }
+  return ab;
+}
+//--&lt;
+
+/**
+ * @param {number [] | Uint8Array}  bytes - A string param.
+ * @returns {string} - hex string
+ */
+export function string_from_buffer(bytes) {
+	let s = ""
+	let n = bytes.length
+	for ( let i = 0; i &lt; n; i++ ) {
+		let c_code = bytes[i]
+		s += String.fromCharCode(c_code)
+	}
+	return s
+}
+
+/**
+ * @param {string}  number_els - A string param.
+ * @returns {Uint8Array} - hex string
+ */
+export function buffer_from_cvs_array(number_els) {
+	let els = number_els.split(',').map(el => parseInt(el))
+	let buf = new Uint8Array(els)
+	return buf
+}
+
+/**
+ * @param {string}  number_els - base64 encoded string of comma delimited numbers
+ * @returns {Uint8Array} - hex string
+ */
+export function buffer_from_b64_csv(b64_number_els) {
+	let numbers = atob(b64_number_els)
+	return buffer_from_cvs_array(numbers)
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+    
+    
+</div>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on Thu Jul 16 2026 23:04:24 GMT-0700 (Pacific Daylight Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/polyfill.js"></script>
+<script src="scripts/linenumber.js"></script>
+
+<script src="scripts/search.js" defer></script>
+
+
+<script src="scripts/collapse.js" defer></script>
+
+
+</body>
+</html>

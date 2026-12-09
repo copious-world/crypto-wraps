@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="utf-8">
+    <title>Home - Documentation</title>
+    
+    
+    <script src="scripts/prettify/prettify.js"></script>
+    <script src="scripts/prettify/lang-css.js"></script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc.css">
+    <script src="scripts/nav.js" defer></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<input type="checkbox" id="nav-trigger" class="nav-trigger" />
+<label for="nav-trigger" class="navicon-button x">
+  <div class="navicon"></div>
+</label>
+
+<label for="nav-trigger" class="overlay"></label>
+
+<nav >
+    
+    <input type="text" id="nav-search" placeholder="Search" />
+    
+    
+    <h2><a href="index.html">Overview</a></h2><h2><a href="https://github.com/copious-world/crypto-wraps" target="_blank" class="menu-item" id="repository" >Github repo</a></h2><h2><a href="https://www.npmjs.com/package/crypto-wraps" target="_blank" class="menu-item" id="package" >Npm package</a></h2><h3>Global</h3><ul><li><a href="global.html#ArrayOfBytes_toByteArray">ArrayOfBytes_toByteArray</a></li><li><a href="global.html#buffer_from_b64_csv">buffer_from_b64_csv</a></li><li><a href="global.html#buffer_from_cvs_array">buffer_from_cvs_array</a></li><li><a href="global.html#hex_fromArrayOfBytes">hex_fromArrayOfBytes</a></li><li><a href="global.html#hex_fromByteArray">hex_fromByteArray</a></li><li><a href="global.html#hex_fromTypedArray">hex_fromTypedArray</a></li><li><a href="global.html#hex_toArrayOfBytes">hex_toArrayOfBytes</a></li><li><a href="global.html#hex_toByteArray">hex_toByteArray</a></li><li><a href="global.html#string_from_buffer">string_from_buffer</a></li></ul>
+    
+</nav>
+
+<div id="main">
+    
+
+    
+
+
+
+    
+
+
+    <section class="package">
+        <h3> </h3>		
+    </section>
+
+
+
+
+
+
+
+
+
+    
+
+
+
+    <section class="readme usertext">
+        <article><h1>crypto-wraps</h1>
+<p>This module exposes convenience methods that wrap around webcrypto.subtle or window.crypto.subtle, for use in the browser or in node.js.</p>
+<p>The methods provide a variety of use cases that by themselves require several steps with care to how data is passed in parameters, e.g. string, buffer, base encoding, encrypted, decrypted, public and private. These methods put some of those steps together and take care of many parameter concerns.</p>
+<h2>install</h2>
+<p><strong>node.js</strong></p>
+<pre class="prettyprint source"><code>npm -i --save crypto-wraps
+</code></pre>
+<p><strong>browser</strong></p>
+<pre class="prettyprint source"><code>npm -i --save-dev crypto-wraps
+</code></pre>
+<p><a name="method-list" ></a></p>
+<h2>Methods</h2>
+<p>All methods except <em>gen_nonce</em> are asynchronous.</p>
+<ul>
+<li><a href="#gen-nonce"><strong>gen_nonce</strong></a></li>
+<li><a href="#gen_cipher_key"><strong>gen_cipher_key</strong></a></li>
+<li><a href="#keypair_promise"><strong>keypair_promise</strong></a></li>
+<li><a href="#axiom_keypair_promise"><strong>axiom_keypair_promise</strong></a></li>
+<li><a href="#wrapper_keypair_promise"><strong>wrapper_keypair_promise</strong></a></li>
+<li><a href="#aes_encryptor"><strong>aes_encryptor</strong></a></li>
+<li><a href="#aes_decipher_message"><strong>aes_decipher_message</strong></a></li>
+<li><a href="#asymmetric_starter_keys"><strong>asymmetric_starter_keys</strong></a></li>
+<li><a href="#galactic_user_starter_keys"><strong>galactic_user_starter_keys</strong></a> (synonym for asymmetric_starter_key)</li>
+<li><a href="#protect_hash"><strong>protect_hash</strong></a></li>
+<li><a href="#verify_protected"><strong>verify_protected</strong></a></li>
+<li><a href="#unwrapped_aes_key"><strong>unwrapped_aes_key</strong></a></li>
+<li><a href="#derive_aes_key"><strong>derive_aes_key</strong></a></li>
+<li><a href="#derive_key_jwk"><strong>derive_key_jwk</strong></a></li>
+<li><a href="#key_wrapper"><strong>key_wrapper</strong></a></li>
+<li><a href="#key_unwrapper"><strong>key_unwrapper</strong></a></li>
+<li><a href="#derive_key"><strong>derive_key</strong></a></li>
+<li><a href="#aes_to_str"><strong>aes_to_str</strong></a></li>
+<li><a href="#ecdh_to_str"><strong>ecdh_to_str</strong></a></li>
+<li><a href="#importAESKey"><strong>importAESKey</strong></a></li>
+<li><a href="#importECDHKey"><strong>importECDHKey</strong></a></li>
+<li><a href="#aes_from_str"><strong>aes_from_str</strong></a></li>
+<li><a href="#key_signer"><strong>key_signer</strong></a></li>
+<li><a href="#verifier"><strong>verifier</strong></a></li>
+<li><a href="#encipher_message"><strong>encipher_message</strong></a></li>
+<li><a href="#decipher_message"><strong>decipher_message</strong></a></li>
+<li><a href="#derived_decipher_message"><strong>derived_decipher_message</strong></a></li>
+<li><a href="#derived_decipher_message_jwk"><strong>derived_decipher_message_jwk</strong></a></li>
+<li><a href="#gen_public_key"><strong>gen_public_key</strong></a></li>
+</ul>
+<h2>Code Doc - same as comments in code</h2>
+<p><a name="gen-nonce" > </a></p>
+<ul>
+<li><strong>gen_nonce</strong></li>
+</ul>
+<blockquote>
+<p>generate a random vaue -- return it as string</p>
+<p><strong>Parameters</strong> {two cases}</p>
+<p><em><strong>no parameter case</strong></em></p>
+<blockquote>
+<p><strong>Returns:</strong> a random integer (nonce) as a base64url string representing 16 bytes = 128 bits</p>
+</blockquote>
+<p><em><strong>one parameter case</strong></em></p>
+<blockquote>
+<p><strong>Returns:</strong> the first 16 bytes as a base64url string (for deriving an IV from data).<br>
+The result is NOT random</p>
+</blockquote>
+</blockquote>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="gen_cipher_key" > </a></p>
+<ul>
+<li><strong>gen_cipher_key</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {no parameters}</p>
+<p>Generates an <strong>AES</strong> key <strong>AES-CBC</strong>, 256 with <em><strong>encrypting</strong></em> and <em><strong>decrypting</strong></em> privileges</p>
+<p><strong>Returns</strong>: aes_key as a buffer (see crypto.subtle.generateKey)</p>
+</blockquote>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="keypair_promise" > </a></p>
+<ul>
+<li><strong>keypair_promise</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {no parameters}</p>
+<p>Prepares an <strong>ECDSA</strong> <strong>P-384</strong> key pair with <em><strong>sign</strong></em> and <em><strong>verify</strong></em> privileges</p>
+<p><strong>Returns</strong>: A promise that resolve to an ECDSA P-384 key pair</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let keypair = await keypair_promise()
+	let pub_key = keypair.publicKey
+	let priv_key = keypair.privateKey
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="axiom_keypair_promise" > </a></p>
+<ul>
+<li><strong>axiom_keypair_promise</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {no parameters}</p>
+<p>Generates an <strong>ECDH</strong> on curve <strong>P-384</strong>, with <em><strong>derivation</strong></em> privileges</p>
+<p><strong>Returns</strong>: A promise resolving to ECDH P-384  as a buffer (see crypto.subtle.generateKey)</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let axiom_pair = await axiom_keypair_promise()
+	let axiom_pub_key = axiom_pair.publicKey
+	let axiom_priv_key = axiom_pair.privateKey
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="wrapper_keypair_promise" > </a></p>
+<ul>
+<li><strong>wrapper_keypair_promise</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {no parameters}</p>
+<p>Generates an <strong>RSA-OAEP</strong> key modulus 4096 hash to <strong>SHA-256</strong> with <em><strong>wrapKey</strong></em> and <em><strong>unwrapKey</strong></em> privileges</p>
+<p><strong>Returns</strong>: A promise resolving to RSA-OAEP as a buffer (see crypto.subtle.generateKey)</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let wrapper_pair = await wrapper_keypair_promise()
+	let wrapper_pub_key = wrapper_pair.publicKey
+	let wrapper_priv_key = wrapper_pair.privateKey
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="aes_encryptor" > </a></p>
+<ul>
+<li><strong>aes_encryptor</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>encodable -  a string
+aes_key - aes_key as CryptoKey
+nonce - random (gen_nonce) passed as a uint8Array
+</code></pre>
+<blockquote>
+<p>}</p>
+<p>Encrypts the encodable (text for TextEncoder or an Uint8Array buffer). Use the AES key allowing for &quot;AES-CBC&quot; encryption. The nonce is used as the initialization vector.</p>
+<p><strong>Returns</strong>: The enciphered text ArrayBuffer</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let some_txt = &quot;the quick brown fox has a thing with fences.&quot;
+	let nonce = gen_nonce()
+	let iv_nonce = from_base64_to_uint8array(nonce)
+	let cipher_buffer = await aes_encryptor(some_txt,aes_key,iv_nonce)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="aes_decipher_message" > </a></p>
+<ul>
+<li><strong>aes_decipher_message</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>encrypted -  a string
+aes_key - aes_key as CryptoKey
+nonce - random (gen_nonce) passed as a uint8Array
+</code></pre>
+<blockquote>
+<p>}</p>
+<p>Decrypts the encoded (text from a TextEncoder or an Uint8Array buffer). Use the AES key allowing for &quot;AES-CBC&quot; decryption. The nonce is the initialization vector used for encrypting.</p>
+<p><strong>Returns</strong>:  Clear text (decoded)</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo(cipher_buffer, aes_key, nonce) {
+	let iv_nonce = from_base64_to_uint8array(nonce)
+	let clear_text = await aes_decipher_message(cipher_buffer,aes_key,iv_nonce)
+	console.log(clear_text)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="galactic_user_starter_keys" > </a>
+<a name="asymmetric_starter_keys" > </a></p>
+<ul>
+<li><strong>asymmetric_starter_keys</strong></li>
+<li><strong>galactic_user_starter_keys (= synonym)</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> { selector : string }</p>
+<p>Generates three public/private key pairs for an application, where the applicaton is often assigning the pairs to a single user. (Call this once for each user). The three pairs are generated unless a selector is passed. If the selector is passed, just one key pair will be generated. Here is a list of the selectors:</p>
+</blockquote>
+<ul>
+<li>&quot;wrapper&quot;</li>
+<li>&quot;signer&quot;</li>
+<li>&quot;derive&quot;</li>
+</ul>
+<blockquote>
+<p><strong>Returns</strong>:  an objects with either one selected pair or all pairs. With all the pairs, the returned object looks like the following:</p>
+</blockquote>
+<pre class="prettyprint source"><code>	{
+		&quot;pk_str&quot; : pub_key_str,			       // wrapper pair
+		&quot;priv_key&quot; : priv_key_str,
+		&quot;signer_pk_str&quot;  : sign_pub_key_str,   // signer pair
+		&quot;signer_priv_key&quot; : sign_priv_key_str,
+		&quot;axiom_pk_str&quot; : axiom_pub_key_str,    // derivation pair
+		&quot;axiom_priv_key&quot; : axiom_priv_key_str
+	}
+</code></pre>
+<blockquote>
+<p>Note that the keys are generated by previously defined methods: <code>wrapper_keypair_promise</code>, <code>keypair_promise</code>, and <code>axiom_keypair_promise</code>.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let key_pairs = await asymmetric_starter_keys()
+	...
+	let derivation_keys = await galactic_user_starter_keys(&quot;derive&quot;)
+}
+</code></pre>
+<p><strong>NOTE</strong>: <code>galactic_user_starter_keys</code> is named for use in making intergalactic identities.</p>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="protect_hash" > </a></p>
+<ul>
+<li><strong>protect_hash</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>priv_keys - a structure containing private keys for signing {priv_keys.signer_priv_key}
+aes_key - AES key as CryptoKey for encrypting the signature
+nonce - base64url encoded uint8Array as initialization vector for AES
+string_to_be_signed - encodable string
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Signs the data and then encrypts it with the cipher.</p>
+<p><strong>Returns</strong>: A base64enconding of a Uint8Array containing a AES encrypted signature of the data.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let priv_keys = await galactic_user_starter_keys(&quot;signer&quot;) 
+	let aes_key = await gen_cipher_key()
+	let nonce = gen_nonce()
+	//
+	let string_to_be_signed = &quot;this quick brown fox once again jumped over a fence for unknown reasons.&quot;
+	//
+	let hidden_sig = await protect_hash(priv_keys,aes_key,nonce,string_to_be_signed)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="verify_protected" > </a></p>
+<ul>
+<li><strong>verify_protected</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>string_that_was_signed - (just the string as is)
+encrypted_sig - the signature returned by protect_hash
+pub_keys - An object containing public keys {pub_keys.signer_pk_str}
+aes_key - aes key as CryptoKey
+nonce - base64url encoded uint8Array
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Decrypts the encrypted signature and then pass it to to <strong>verify</strong> to see if the caller can match the keys.</p>
+<p><strong>Returns</strong>: True if the signature successfully passes verification, false otherwise.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let pub_keys = await retrieve_signer_public_key(&quot;signer&quot;) // a storage method
+	let aes_key = await retrieve_the_aes_key_or_derive_it()
+	let nonce = await retrieve_the_nonce_that_was_used()
+	//
+	let string_to_be_signed = &quot;this quick brown fox once again jumped over a fence for unknown reasons.&quot;
+	//
+	let really = await verify_protected(priv_keys,aes_key,nonce,string_to_be_signed)
+	if ( really ) {
+		&quot;OK
+	} else {
+		&quot;NOT OK&quot;
+	}
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="unwrapped_aes_key" > </a></p>
+<ul>
+<li><strong>unwrapped_aes_key</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>wrapped_aes - as a buffer containing a jwk formatted key
+unwrapper_key - as a buffer the result of importing the key
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Unwraps a AES key that has been previously wrapped using an RSA-OAEP wrapper key. The key that unwraps, <code>unwrapper_key</code>, is one part of the public/private key pair. The unwrapping key has been construted with these parameters:</p>
+<pre class="prettyprint source"><code>	name: &quot;RSA-OAEP&quot;,
+	modulusLength: 4096, //can be 1024, 2048, or 4096
+	publicExponent: new Uint8Array([0x01, 0x00, 0x01]),
+	hash: { name: &quot;SHA-256&quot; }
+</code></pre>
+<p>The <code>wrapped_aes</code> is passed in JWK format.</p>
+<p><strong>Returns</strong>: The AES key as a CryptoKey.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let JWK_wrapped_AES = await fetch_wrapped_key() // some db function
+	let wrapper_key = await fetch_wrapper_key() // some db function
+	let imported_key = import(wrapper_key) // use crytpo.subtle.import
+	let aes_key = await unwrapped_aes_key(JWK_wrapped_AES,imported_key)
+	// aes key is a Crypto Key for use in decipher, encipher
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="derive_aes_key" > </a></p>
+<ul>
+<li><strong>derive_aes_key</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>remote_pub_key_buffer - as a buffer containing a ECDH key previoulsy imported
+local_private_key - as a buffer the result of importing the local ECDH key
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Derives as AES key: AES-CBC 256. Uses the ECDH keys already in their buffer format.</p>
+<p><strong>Returns</strong>: aes_key as a CryptoKey structure (see crypto.subtle.generateKey) with <em><strong>encrypt</strong></em> and <em><strong>decrypt</strong></em> permissions.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let remote_key = await transfered_imported_buffer()
+	let local_key = await retrieved_imported_keys()
+	let aes_key = derive_aes_key(remote_key,local_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="derive_key_jwk" > </a></p>
+<ul>
+<li><strong>derive_key_jwk</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>sender_public_key - as a JSON.parseable string representing jwk.
+piv_axiom_key - the private key as a JSON.parseable string representing jwk
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Derives as AES key: AES-CBC 256. Uses the ECDH keys in strings parseable into JSON JWK format. Calls <strong>derive_aes_key</strong>.</p>
+<p><strong>Returns</strong>: aes_key as a CryptoKey structure (see crypto.subtle.generateKey) with <em><strong>encrypt</strong></em> and <em><strong>decrypt</strong></em> permissions.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let remote_key = await transfered_imported_buffer()
+	let local_key = await retrieved_imported_keys()
+	//
+	let aes_key = derive_key_jwk(remote_key, local_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="key_wrapper" > </a></p>
+<pre class="prettyprint source"><code>/*
+// key_wrapper
+// Parameters:
+//        -- key_to_wrap  as Cryptokey
+//        -- pub_wrapper_key :  the public wrapper key (for instance a receiver key) as jwk in JSON parseable string
+// Returns: 
+*/
+</code></pre>
+<ul>
+<li><strong>key_wrapper</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>key_to_wrap - as CryptoKey
+pub_wrapper_key - a string including the public wrapper key (for instance a receiver key) as jwk in JSON format to be passed to JSON.parse
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Wraps a CryptoKey object. Takes in the wrapper key as a JSON JWK string. Parses the string to an object, and then imports the JWK to the public wrapper key. Wraps the key to be wrapped and then base64 encodes the buffer returned from wrapping.</p>
+<p><strong>Returns</strong>: the wrapped key in a base64url string.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let key_to_wrap = await my_aes_key()
+	let pub_wrapper_key = await retrieve_public_key_from_unwrapper()
+	let wrapped_key_str = await key_wrapper(key_to_wrap,pub_wrapper_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="key_unwrapper" > </a></p>
+<ul>
+<li><strong>key_unwrapper</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>wrapped_key - base64url encoded uint8array for passing to unwrapped_aes_key
+piv_wrapper_key - a string including the private wrapper key (for instance a receiver key) as jwk in JSON format to be passed to JSON.parse
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Unwraps a CryptoKey object. Assuming a remote partner has sent a key to the user program which stores a private key part of a public/private key pair made for key wrapping and unwrapping.</p>
+<p><strong>Returns</strong>: the unwrapped key as a CryptoKey</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let wrapped_key = await sent_to_me_from_partner()
+	let priv_wrapper_key = await retrieve_private_key_from_local_db()
+	let useful_aes_key = await key_unwrapper(wrapped_key,piv_wrapper_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="derive_key" > </a></p>
+<ul>
+<li><strong>derive_key</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>sender_public_key - base64 encoded buffer of a ECDH public key with derivation privileges
+piv_axiom_key - the private key (for instance a sender key) as a JSON.parseable string representing jwk derivation privileges
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Derives a CryptoKey object representing <strong>AES-CBC</strong>, 256. Converts the base64 buffer to a Uint8Array. Parses (JSON.parse) the string representation of the JKW formatted object containing the private key (local) as the derivation partner. Imports the JWK and then calls the derivation methods.</p>
+<p><strong>Returns</strong>: AES-CBC, 256 key as a CryptoKey structure (see crypto.subtle.generateKey) with <em><strong>encrypt</strong></em> and <em><strong>decrypt</strong></em> permissions</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let derviaton_key = await sent_to_me_from_partner()
+	let priv_derivation_key = await retrieve_private_key_from_local_db()
+	let useful_aes_key = await derive_key(derviaton_key, priv_derivation_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="aes_to_str" > </a></p>
+<ul>
+<li><strong>aes_to_str</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>aes_key - as CryptoKey
+transport_type - can be &quot;jwk&quot; or &quot;raw&quot;
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Calls the export method on the key and then formats it as a string.</p>
+<p><strong>Returns</strong>: a string -&gt; the exported key JSON.stringify of 'jwk' ||  base64url Uint8Array if 'raw'</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let my_aes_key = fetch_my_aes_key_from_db() // or derive it or gen, etc.
+	let key_str = await aes_to_str(my_aes_key,&quot;jwk&quot;)
+	console.log(key_str)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="ecdh_to_str" > </a></p>
+<ul>
+<li><strong>ecdh_to_str</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>ecdh_key - as CryptoKey
+transport_type - can be &quot;jwk&quot; or &quot;raw&quot;
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Calls the export method on the key and then formats it as a string.
+If the jwk option is used, set key_ops to &quot;deriveKey&quot;, enabling import as a derived key on a remote.</p>
+<p><strong>Returns</strong>: a string -&gt; the exported key JSON.stringify of 'jwk' ||  base64url Uint8Array if 'raw'</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let my_ecdh_key = fetch_my_public_ecdh_key_from_db() // or derive it or gen, etc.
+	let key_str = await ecdh_to_str(my_aes_key,&quot;jwk&quot;)
+	console.log(key_str)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="importAESKey" > </a></p>
+<ul>
+<li><strong>importAESKey</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>rawKey --  This is an array buffer containing a key or it may be a JWK Object
+transport_type :  can be &quot;jwk&quot; or &quot;raw&quot;
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Import an AES secret key from an ArrayBuffer containing the raw bytes or from JWK.
+Takes an ArrayBuffer containing the bytes or JWK object
+Calls the import method on the raw key and turns it into a CrypoKey eventually. Imports the key as a key with <em><strong>encrypt</strong></em> and <em><strong>decrypt</strong></em> privileges.</p>
+<p><strong>Returns</strong>: A promise that resolves to a CryptoKey.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let my_aes_key = await importAESKey(raw_key,&quot;jwk&quot;)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="importECDHKey" > </a></p>
+<ul>
+<li><strong>importECDHKey</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>rawKey --  This is an array buffer containing a key or it may be a JWK Object
+transport_type :  can be &quot;jwk&quot; or &quot;raw&quot;
+</code></pre>
+<p>}</p>
+<blockquote></blockquote>
+<blockquote>
+<p>Calls the import method on the raw key or JWK object and then turns it into a CryptoKey eventually.
+If the jwk option is used, sets key_ops to &quot;deriveKey&quot;, enabling import as a key with <em><strong>derivation</strong></em> privileges.</p>
+<p><strong>Returns</strong>: A promise that resolves to a CryptoKey.</p>
+</blockquote>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="aes_from_str" > </a></p>
+<ul>
+<li><strong>aes_from_str</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>aes_key_str - the exported key for JSON.stringify if 'jwk' or base64 if 'raw'
+transport_type - can be &quot;jwk&quot; or &quot;raw&quot;
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Calls the imprort method on the key previously formatted as a string.</p>
+<p><strong>Returns</strong>: the aes_key as a CryptoKey resulting from importing the key</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let my_aes_k my_aes_key_str = await receive_my_aes_key()
+	let aes_key = await str_to_aes(my_aes_key_str,&quot;jwk&quot;)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="key_signer" > </a></p>
+<ul>
+<li><strong>key_signer</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>data_to_sign - as a string that will be passed to a TextEncoder
+priv_signer_key - the private key (for instance a sender key)
+					  for signing  passed as a string that can be
+					  JSON.parserd into a jwk format
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Calls the imprort method on the key previously formatted as a string.</p>
+<p><strong>Returns</strong>: a base64url string containing the signature</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let data_to_sign = &quot;The quick brown fox has had just about enough of this jumping over fences thing.&quot;
+	let priv_signer_key = await fetch_my_priv_ecdsa_string()
+	let aes_key = await key_signer(data_to_sign,priv_signer_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="verifier" > </a></p>
+<ul>
+<li><strong>verifier</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>was_signed_data - as a string that was originially passed to key_signer
+signature - the a base64url string containing the signature
+signer_pub_key -  the public key (for instance a sender key) for
+                  verification passed as a string that can be
+                  JSON.parsed into a jwk formatß
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Transforms inputs into data types that can be used by verify.</p>
+<p><strong>Returns</strong>: true if the signature passes the test</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let signature = await signture_from_sender()
+	let was_signed_data = &quot;The quick brown fox has had just about enough of this jumping over fences thing.&quot;
+	let signer_pub_key = await fetch_public_ecdsa_string()
+	
+	let aes_key = await verifier(was_signed_data, signature, signer_pub_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="encipher_message" > </a></p>
+<ul>
+<li><strong>encipher_message</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>was_signed_data - as a string that was originially passed to key_signer
+signature - the a base64url string containing the signature
+signer_pub_key -  the public key (for instance a sender key) for
+                  verification passed as a string that can be
+                  JSON.parsed into a jwk formatß
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Transforms inputs into data types that can be used by verify.</p>
+<p><strong>Returns</strong>: true if the signature passes the test</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	let signature = await signture_from_sender()
+	let was_signed_data = &quot;The quick brown fox has had just about enough of this jumping over fences thing.&quot;
+	let signer_pub_key = await fetch_public_ecdsa_string()
+	
+	let aes_key = await verifier(was_signed_data, signature, signer_pub_key)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="derived_encipher_message" > </a></p>
+<ul>
+<li><strong>derived_encipher_message</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>message - a text string
+remote_public_ky - as CryptoKey
+local_private_ky :  as CryptoKey
+nonce : as a string storing a buffer base64url
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Derives an AES key and then uses it to encipher the message.</p>
+<p><strong>Returns</strong>: A base64url encoded string of the encrypted message.</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	//
+	let text = &quot;A quicker brown fox avoided the fence altogether&quot;
+	let remote_public_ky = await for_a_key_from_partner()
+	let local_private_ky = awat fetch_my_private_ecdh_key()
+	let nonce = gen_nonce()
+	let enciphered = await derived_encipher_message(text,remote_public_ky, local_private_ky,nonce)
+	...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="decipher_message" > </a></p>
+<ul>
+<li><strong>decipher_message</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>message - base64url encoded, encrypted string returned from encipher
+wrapped_key - wrapped AES key passed as a string in base64url format
+priv_key - the private key witgh unwrap privileges passed as a string that can be JSON.parsed into a jwk format object
+nonce - as a string storing a buffer base64url
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Decrypts a message given the transport version of keys.</p>
+<p><strong>Returns</strong>: The clear string or false if it cannot be decrypted</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	//
+	let [wrapped_key, nonce] = await get_key_from_partner()
+	// later
+	let message = await recieve_encrypted_message()
+	let priv_key = await fetch_my_private_key()
+	let clear_text = await decipher_message(message,wrapped_key,priv_key,nonce)
+		...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="derived_decipher_message" > </a></p>
+<ul>
+<li><strong>derived_decipher_message</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>message - base64url encoded, encrypted string returned from encipher
+remote_public - a pubic key for ECDH P-384 key encryption passed as a string in base64url format representing a raw key
+priv_key - the private key witgh unwrap privileges passed as a string that can be JSON.parsed into a jwk format object
+nonce - as a string storing a buffer base64url
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Decrypts a message given the transport version of keys.</p>
+<p><strong>Returns</strong>: The clear string or false if it cannot be decrypted</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	//
+	let [remote_public, nonce] = await get_derivation_key_from_partner()
+	// nonce is aes initialization vector
+	// later
+	let message = await recieve_encrypted_message()
+	let priv_key = await fetch_my_private_key()
+	let clear_text = await derived_decipher_message(message,remote_public,priv_key,nonce)
+		...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="derived_decipher_message_jwk" > </a></p>
+<ul>
+<li><strong>derived_decipher_message_jwk</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>message - base64url encoded, encrypted string returned from encipher
+remote_public - a pubic key for ECDH P-384 key encryption passed as a string that can be JSON.parsed into a jwk format object
+priv_key - the private key witgh unwrap privileges passed as a string that can be JSON.parsed into a jwk format object
+nonce - as a string storing a buffer base64url
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>Decrypts a message given the transport version of keys.</p>
+<p><strong>Returns</strong>: The clear string or false if it cannot be decrypted</p>
+</blockquote>
+<p><strong>Use case:</strong></p>
+<pre class="prettyprint source"><code>async function afoo() {
+	//
+	let [remote_public, nonce] = await get_jwk_derivation_key_from_partner()
+	// nonce is aes initialization vector
+	// later
+	let message = await recieve_encrypted_message()
+	let priv_key = await fetch_my_private_key()
+	let clear_text = await derived_decipher_message_jwk(message, remote_public,priv_key,nonce)
+		...
+}
+</code></pre>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<p><a name="gen_public_key" > </a></p>
+<ul>
+<li><strong>gen_public_key</strong></li>
+</ul>
+<blockquote>
+<p><strong>Parameters</strong> {</p>
+</blockquote>
+<pre class="prettyprint source"><code>info - an info object (javascript object) for carrying public information and which will gain fields info.public_key and info.signer_public_key
+store_info - a two parameter function that can be used to store the augmented info object and the private key counterpart (info,privates)
+</code></pre>
+<p>}</p>
+<blockquote>
+<p>This method calls <code>galactic_user_starter_keys</code> in order to get three key pairs. It puts the public keys into the info object and then creates another object containing the private keys. If the info object has a field, <strong>biometric</strong>, this field is assumed to contain biometric binary data represented in some string fromat. The <strong>biometric</strong> will be overwritten with its hash from <code>protect_hash</code> defined previously. Once the objects are set with their fields, the method <code>store_info</code> is called.</p>
+<p><strong>Returns</strong>: void</p>
+</blockquote>
+<p><a href="#method-list"><strong>contents</strong></a></p>
+<hr>
+<h2>source code and implementation notes: node.js and browser</h2>
+<p>The code for the browser and node.js is generated by a process that places them in different directories.</p>
+<p>The package.json file has a module and an main field for the two flavors of package loading.</p>
+<h3>&gt; typescript</h3>
+<p>A typescript interface has been generated (coming soon)</p>
+<h3>&gt; package directories</h3>
+<p>The browser modules begin in the <strong>clients</strong> directory. And, the node.js versions begin in the <strong>lib</strong> directory.</p>
+<p>A rollup.config.js file is supplied in these packages.</p></article>
+    </section>
+
+
+
+
+
+
+    
+    
+</div>
+
+<br class="clear">
+
+<footer>
+    Documentation generated by <a href="https://github.com/jsdoc3/jsdoc">JSDoc 4.0.5</a> on Thu Jul 16 2026 23:04:24 GMT-0700 (Pacific Daylight Time) using the <a href="https://github.com/clenemt/docdash">docdash</a> theme.
+</footer>
+
+<script>prettyPrint();</script>
+<script src="scripts/polyfill.js"></script>
+<script src="scripts/linenumber.js"></script>
+
+<script src="scripts/search.js" defer></script>
+
+
+<script src="scripts/collapse.js" defer></script>
+
+
+</body>
+</html>
