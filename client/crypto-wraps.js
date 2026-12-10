@@ -433,7 +433,7 @@ export async function key_wrapper(key_to_wrap,pub_wrapper_key) {
 					hash: { name: "SHA-256" }, //can be "SHA-1", "SHA-256", "SHA-384", or "SHA-512"
 				},
 				true,
-				["wrapKey"]
+				wrapper_jwk.key_ops
 		);
 
 		let wrapped_key = await g_crypto.wrapKey(
@@ -608,11 +608,6 @@ export function importECDHKey(axiomKey,transport_type) {
 	if ( typeof axiomKey === "string" ) {
 		axiomKey = JSON.parse(axiomKey)
 	}
-	if ( transport_type === 'jwk' ) {
-		if ( (axiomKey.key_ops === undefined) || ( Array.isArray(axiomKey.key_ops) && axiomKey.key_ops.length === 0 ) ) {
-			axiomKey.key_ops = ["deriveKey"]
-		}
-	}
 	return g_crypto.importKey(
 		transport_type,
 		axiomKey,
@@ -621,7 +616,7 @@ export function importECDHKey(axiomKey,transport_type) {
 			'namedCurve': "P-384"
 		},
 		true,
-		["deriveKey"]
+		axiomKey.key_ops
 	);
 }
 
@@ -719,7 +714,7 @@ export async function verifier(was_signed_data,signature,signer_pub_key) {
 					'namedCurve': "P-384"
 				},
 				true,
-				["verify"]
+				signer_jwk.key_ops
 		);
 		//
 		let enc = new TextEncoder();
@@ -873,7 +868,7 @@ export async function derive_key_jwk(sender_public_key,piv_axiom_key) {
             'namedCurve': "P-384"
             },
 			true,
-			["deriveKey"]
+			sender_pub_key.key_ops
 	);
 
 	let axiom_jwk = JSON.parse(piv_axiom_key)
